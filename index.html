@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="theme-color" content="#101713">
+<title>IRON FRONT // Tactical Command</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="game-shell">
+  <header class="topbar">
+    <div class="brand"><div class="brand-mark">IF</div><div><strong>IRON FRONT</strong><small>TACTICAL COMMAND · OPERATION DUSTLINE</small></div></div>
+    <div class="top-status"><span class="live"><i></i> LIVE OPERATION</span><span id="clock">00:00</span><button id="pauseBtn" class="icon-btn" aria-label="Pause">Ⅱ</button></div>
+  </header>
+  <main class="battlefield-wrap">
+    <canvas id="battlefield" aria-label="Tactical battlefield"></canvas>
+    <div class="map-label label-nw">SECTOR 04 <b>·</b> AL-MAZRAH</div>
+    <div class="map-label label-ne"><span class="dot blue-dot"></span> FRIENDLY <span class="dot red-dot"></span> HOSTILE</div>
+    <div id="toast" class="toast"></div>
+    <div id="result" class="result hidden"><div class="result-card"><div id="resultIcon">◆</div><h1 id="resultTitle">MISSION COMPLETE</h1><p id="resultText"></p><button id="restartBtn" class="primary-btn">DEPLOY AGAIN</button></div></div>
+  </main>
+  <section class="command-bar">
+    <div class="resources"><div class="resource"><span class="resource-icon">▦</span><div><small>SUPPLIES</small><strong id="supplies">650</strong></div></div><div class="resource"><span class="resource-icon intel-icon">⌁</span><div><small>INTEL</small><strong id="intel">02</strong></div></div><div class="objective"><small>PRIMARY OBJECTIVE</small><strong><span class="objective-dot"></span> Eliminate hostile command</strong></div></div>
+    <div class="selection-panel"><div class="selection-title"><span id="selectionCount">NO UNIT SELECTED</span><span id="selectionHint">Select units to issue orders</span></div><div id="unitCards" class="unit-cards"></div></div>
+    <div class="build-panel"><div class="build-heading"><span>REINFORCEMENTS</span><small>PRODUCTION</small></div><div class="build-buttons">
+      <button class="build-btn" data-build="rifle"><span class="unit-symbol infantry-symbol">♟</span><span><b>Rifle Squad</b><small>4 operators · <em>150</em></small></span><kbd>1</kbd></button>
+      <button class="build-btn" data-build="striker"><span class="unit-symbol vehicle-symbol">▰</span><span><b>Striker IFV</b><small>Armor · <em>300</em></small></span><kbd>2</kbd></button>
+      <button class="build-btn" data-build="scout"><span class="unit-symbol scout-symbol">◈</span><span><b>Recon Team</b><small>Fast · <em>200</em></small></span><kbd>3</kbd></button>
+    </div></div>
+  </section>
+  <footer class="bottom-hint"><span><kbd>DRAG</kbd> box select <kbd>R-CLICK</kbd> move / engage <kbd>WASD</kbd> pan <kbd>SCROLL</kbd> zoom</span><span id="statusMessage">Secure the supply points to fund reinforcements.</span></footer>
+</div>
+<script src="game.js"></script>
+</body>
+</html>
